@@ -9,6 +9,7 @@
   
   html {
     height: 100%;
+    width: 100%;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     font-variant-ligatures: contextual;
@@ -20,10 +21,17 @@
     -webkit-overflow-scrolling: touch;
     /* Prevent zoom on mobile */
     touch-action: manipulation;
+    /* Completely prevent scrolling */
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
   }
   
   body {
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
     margin: 0;
     padding: 0;
     line-height: 1.6;
@@ -34,7 +42,6 @@
     /* Prevent body scrolling completely */
     overflow: hidden;
     position: fixed;
-    width: 100%;
     top: 0;
     left: 0;
     @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
@@ -42,10 +49,14 @@
 
   #root {
     height: 100vh;
-    height: 100dvh; /* Dynamic viewport height for mobile */
+    height: 100dvh;
     width: 100vw;
     overflow: hidden;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
   }
   
   /* Prevent pull-to-refresh and overscroll on mobile */
@@ -54,11 +65,13 @@
       overscroll-behavior: none;
       overscroll-behavior-y: none;
       -webkit-overflow-scrolling: auto;
+      /* iOS specific fixes */
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
     
     /* Prevent iOS bounce */
     body {
-      -webkit-touch-callout: none;
       -webkit-user-select: none;
       -khtml-user-select: none;
       -moz-user-select: none;
