@@ -2,33 +2,84 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="msapplication-tap-highlight" content="no">
-    <meta name="google-site-verification" content="CTT8akXVuZ7G4q7WxWNTO4ClbdMOleuxIajngV1UQ8Q" />
-    <title>Cascur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Cascur - AI-Powered Chat Assistant | Smart Conversations & Image Generation</title>
+    <meta name="title" content="Cascur - AI-Powered Chat Assistant | Smart Conversations & Image Generation" />
+    <meta name="description" content="Experience intelligent conversations with Cascur, your AI-powered chat assistant. Get instant answers, generate creative images, analyze documents, and boost productivity with advanced AI technology." />
+    <meta name="keywords" content="AI chat, artificial intelligence, chatbot, AI assistant, image generation, document analysis, conversation AI, Cascur, smart assistant" />
+    <meta name="author" content="Vijay Konakeri" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cascur.app/" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cascur.app/" />
+    <meta property="og:title" content="Cascur - AI-Powered Chat Assistant" />
+    <meta property="og:description" content="Experience intelligent conversations with Cascur. Get instant answers, generate images, and boost productivity with AI." />
+    <meta property="og:image" content="https://cascur.app/images/og-image.png" />
+    <meta property="og:site_name" content="Cascur" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://cascur.app/" />
+    <meta property="twitter:title" content="Cascur - AI-Powered Chat Assistant" />
+    <meta property="twitter:description" content="Experience intelligent conversations with Cascur. Get instant answers, generate images, and boost productivity with AI." />
+    <meta property="twitter:image" content="https://cascur.app/images/twitter-image.png" />
+    
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta name="application-name" content="Cascur" />
+    
+    <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/images/Cascur_logo_dark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Puter SDK -->
     <script src="https://js.puter.com/v2/"></script>
-    <style>
-      /* Prevent zoom and scrolling at the document level */
-      html, body {
-        touch-action: manipulation;
-        overflow: hidden;
-        position: fixed;
-        width: 100%;
-        height: 100%;
-      }
-    </style>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Cascur",
+      "description": "AI-powered chat assistant for intelligent conversations, image generation, and document analysis",
+      "url": "https://cascur.app",
+      "applicationCategory": "Artificial Intelligence",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Vijay Konakeri",
+        "url": "https://vijaykonakeri.dev"
+      },
+      "featureList": [
+        "AI-powered conversations",
+        "Image generation",
+        "Document analysis",
+        "File upload support",
+        "Real-time chat",
+        "Dark/Light theme"
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
