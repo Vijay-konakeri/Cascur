@@ -160,7 +160,7 @@ const App: React.FC = () => {
 
   // Show main chat interface if authenticated
   return (
-    <div className="flex h-screen h-[100dvh] bg-white dark:bg-gray-900 overflow-hidden relative">
+    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-white dark:bg-gray-900">
       {/* Sidebar */}
       <Sidebar 
         isOpen={sidebarOpen}
@@ -179,15 +179,15 @@ const App: React.FC = () => {
         isDarkMode={isDarkMode}
       />
       
-      {/* Main content - use absolute positioning for mobile */}
+      {/* Main content - exact positioning */}
       <div className={cn(
-        "flex flex-col bg-white dark:bg-gray-900 relative overflow-hidden",
+        "bg-white dark:bg-gray-900 overflow-hidden",
         isMobile 
           ? "fixed inset-0 w-full h-full" 
-          : "flex-1 min-w-0 h-full"
+          : "fixed top-0 bottom-0 right-0 left-72 lg:left-0 flex-1"
       )}>
-        {/* Chat Navbar - fixed at top */}
-        <div className="absolute top-0 left-0 right-0 z-10 bg-white dark:bg-gray-900">
+        {/* Chat Navbar - fixed at top with exact height */}
+        <div className="absolute top-0 left-0 right-0 h-14 z-10 bg-white dark:bg-gray-900 border-b border-gray-200/50 dark:border-gray-700/50">
           <ChatNavbar 
             isDarkMode={isDarkMode}
             onToggleTheme={toggleTheme}
@@ -197,8 +197,8 @@ const App: React.FC = () => {
           />
         </div>
         
-        {/* Chat Area - fills remaining space with padding for fixed elements */}
-        <div className="absolute inset-0 pt-14 pb-20 overflow-hidden">
+        {/* Chat Area - exact positioning between navbar and input */}
+        <div className="absolute top-14 left-0 right-0 bottom-20 overflow-hidden">
           <ChatArea 
             messages={messages}
             onSpeak={speakMessage}
@@ -207,8 +207,8 @@ const App: React.FC = () => {
           />
         </div>
         
-        {/* Input Box - fixed at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 bg-white dark:bg-gray-900">
+        {/* Input Box - fixed at bottom with exact height */}
+        <div className="absolute bottom-0 left-0 right-0 h-20 z-10 bg-white dark:bg-gray-900 border-t border-gray-200/50 dark:border-gray-700/50">
           <InputBox 
             onSendMessage={sendMessage}
             onStopGeneration={stopGeneration}
