@@ -30,11 +30,8 @@ export const ChatNavbar: React.FC<ChatNavbarProps> = ({
   }, []);
 
   return (
-    <nav className={cn(
-      "w-full z-30 transition-all duration-300 bg-white dark:bg-gray-900 border-b border-gray-200/50 dark:border-gray-700/50",
-      isScrolled && "shadow-sm"
-    )}>
-      <div className="flex items-center justify-between px-4 py-3 h-14 min-h-[3.5rem]">
+    <nav className="w-full h-full bg-white dark:bg-gray-900 flex items-center">
+      <div className="flex items-center justify-between px-4 w-full h-full">
         {/* Left side - Menu button and App name */}
         <div className="flex items-center gap-3">
           {/* Menu button - always show on mobile, show on desktop when sidebar is closed */}
