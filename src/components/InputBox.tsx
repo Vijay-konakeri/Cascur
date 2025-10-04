@@ -218,8 +218,8 @@ export const InputBox: React.FC<InputBoxProps> = ({
   const hasAttachments = attachments.length > 0;
 
   return (
-    <div className="w-full bg-white dark:bg-gray-900 border-t border-gray-200/50 dark:border-gray-700/50 px-3 sm:px-4 py-1">
-      <div className="max-w-3xl mx-auto">
+    <div className="w-full h-full bg-white dark:bg-gray-900 flex items-center px-3 sm:px-4">
+      <div className="max-w-3xl mx-auto w-full">
         <form onSubmit={handleSubmit}>
           <div
             ref={containerRef}
@@ -378,8 +378,8 @@ export const InputBox: React.FC<InputBoxProps> = ({
           </div>
         </form>
         
-        <div className="flex justify-center mt-2 px-2 pb-2">
-          <p className="text-[11px] text-gray-400 dark:text-gray-500 font-light">
+        <div className="flex justify-center mt-1 px-2">
+          <p className="text-[10px] text-gray-400 dark:text-gray-500 font-light">
             {isLoading ? "Click stop to cancel generation" : 
              hasAttachments ? "Upload complete! Ask questions about your document." :
              "Cascur can make mistakes. Consider checking important information."}
