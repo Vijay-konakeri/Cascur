@@ -21,7 +21,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({ messages, onSpeak, onEditMes
 
   if (!hasMessages) {
     return (
-      <div className="h-full w-full overflow-y-auto overflow-x-hidden scrollbar-thin chat-content">
+      <div className="w-full h-full overflow-y-auto overflow-x-hidden scrollbar-thin chat-content">
         <div className="min-h-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
           <div className="w-full max-w-4xl text-center space-y-12 animate-fade-in">
             {/* Cascur Logo/Badge */}
@@ -74,7 +74,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({ messages, onSpeak, onEditMes
   }
 
   return (
-    <div className="h-full w-full overflow-y-auto overflow-x-hidden scrollbar-thin chat-content">
+    <div className="w-full h-full overflow-y-auto overflow-x-hidden scrollbar-thin chat-content">
       <div className="min-h-full">
         {messages.map((message, index) => (
           <MessageBubble
@@ -86,7 +86,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({ messages, onSpeak, onEditMes
             isDarkMode={isDarkMode}
           />
         ))}
-        <div ref={scrollRef} className="h-20" />
+        <div ref={scrollRef} className="h-4" />
       </div>
     </div>
   );
