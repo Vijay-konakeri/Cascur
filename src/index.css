@@ -27,11 +27,16 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    overflow: hidden;
+    min-height: var(--app-height);
   }
 
   #root {
     height: 100vh;
     width: 100vw;
+    height: var(--app-height);
+    min-height: var(--app-height);
+    overflow: hidden;
   }
 }
 
