@@ -122,6 +122,19 @@ const App: React.FC = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, [isInitialized, sidebarOpen, isMobile]);
 
+  useEffect(() => {
+    const updateAppHeight = () => {
+      document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+    };
+    updateAppHeight();
+    window.addEventListener('resize', updateAppHeight);
+    window.addEventListener('orientationchange', updateAppHeight);
+    return () => {
+      window.removeEventListener('resize', updateAppHeight);
+      window.removeEventListener('orientationchange', updateAppHeight);
+    };
+  }, []);
+
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
   };
@@ -159,7 +172,10 @@ const App: React.FC = () => {
 
   // Show main chat interface if authenticated
   return (
-    <div className="flex h-screen bg-white dark:bg-gray-900 overflow-hidden">
+    <div
+      className="flex bg-white dark:bg-gray-900 overflow-hidden"
+      style={{ height: 'var(--app-height)' }}
+    >
       {/* Sidebar */}
       <Sidebar 
         isOpen={sidebarOpen}
@@ -179,7 +195,7 @@ const App: React.FC = () => {
       />
       
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-gray-900 relative">
+      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-gray-900 relative overflow-hidden">
         {/* Chat Navbar */}
         <ChatNavbar 
           isDarkMode={isDarkMode}
