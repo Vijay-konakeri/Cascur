@@ -377,14 +377,6 @@ export const InputBox: React.FC<InputBoxProps> = ({
             </div>
           </div>
         </form>
-        
-        <div className="flex justify-center mt-2 px-2">
-          <p className="text-[11px] text-gray-400 dark:text-gray-500 font-light">
-            {isLoading ? "Click stop to cancel generation" : 
-             hasAttachments ? "Upload complete! Ask questions about your document." :
-             "Cascur can make mistakes. Consider checking important information."}
-          </p>
-        </div>
       </div>
     </div>
   );
