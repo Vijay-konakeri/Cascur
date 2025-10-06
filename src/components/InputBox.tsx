@@ -26,6 +26,7 @@ export const InputBox: React.FC<InputBoxProps> = ({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previousInputRef = useRef(input);
 
   // Command palette state
   const [showCommandMenu, setShowCommandMenu] = useState(false);
@@ -33,6 +34,23 @@ export const InputBox: React.FC<InputBoxProps> = ({
   const commands = [
     { key: 'image', label: 'image', insertText: '/image ', description: 'Generate an image (Press Esc to cancel)' }
   ];
+
+  const isImageCommandActive = input.trimStart().startsWith('/image');
+
+  useEffect(() => {
+    previousInputRef.current = input;
+  }, [input]);
+
+  const maybeOpenCommandMenu = (textarea: HTMLTextAreaElement, newValue: string) => {
+    if (isLoading || isProcessingFile || isImageCommandActive || showCommandMenu) return;
+    const prevValue = previousInputRef.current;
+    const selectionStart = textarea.selectionStart ?? newValue.length;
+    const insertedSlash = newValue.length > prevValue.length && selectionStart > 0 && newValue[selectionStart - 1] === '/';
+    if (insertedSlash) {
+      setShowCommandMenu(true);
+      setCommandIndex(0);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent | React.KeyboardEvent) => {
     e.preventDefault();
@@ -119,7 +137,7 @@ export const InputBox: React.FC<InputBoxProps> = ({
     }
 
     if (e.key === '/' && !isLoading && !isImageCommandActive) {
-      // Don't prevent default - let the "/" be typed, then show menu
+      e.preventDefault(); // Prevent the "/" from being typed
       setShowCommandMenu(true);
       setCommandIndex(0);
       return;
@@ -129,11 +147,6 @@ export const InputBox: React.FC<InputBoxProps> = ({
       e.preventDefault();
       handleSubmit(e);
     }
-  };
-
-  // Add function to cancel image command
-  const handleCancelImageCommand = () => {
-    setInput(input.slice(7)); // Remove "/image " prefix
   };
 
   // Handle file selection from the file input
@@ -219,7 +232,6 @@ export const InputBox: React.FC<InputBoxProps> = ({
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  const isImageCommandActive = input.trimStart().startsWith('/image');
   const hasAttachments = attachments.length > 0;
 
   return (
@@ -284,22 +296,33 @@ export const InputBox: React.FC<InputBoxProps> = ({
 
             {/* Command palette (tooltip) */}
             {showCommandMenu && (
-              <div className="absolute bottom-full left-4 sm:left-10 mb-2 z-50 w-[calc(100%-2rem)] sm:w-auto">
-                <div className="min-w-[200px] sm:min-w-[160px] overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg animate-slide-up">
+              <div className="absolute bottom-full left-10 mb-2 z-50">
+                <div className="min-w-[160px] overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg animate-slide-up">
+                  <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200 dark:border-gray-800 text-[11px] font-medium text-gray-500 dark:text-gray-400">
+                    <span>Quick commands</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowCommandMenu(false)}
+                      className="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span className="sr-only">Close command menu</span>
+                    </button>
+                  </div>
                   {commands.map((cmd, idx) => (
                     <button
                       key={cmd.key}
                       type="button"
                       className={cn(
-                        "w-full flex items-center gap-2 px-3 py-3 sm:py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors",
+                        "w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors",
                         idx === commandIndex && "bg-gray-100 dark:bg-gray-800"
                       )}
                       onMouseEnter={() => setCommandIndex(idx)}
                       onClick={() => selectCommand(idx)}
                     >
-                      <Image className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                      <Image className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                       <span className="font-medium">{cmd.label}</span>
-                      <span className="ml-auto text-xs text-gray-400 dark:text-gray-500 hidden sm:inline">{cmd.description}</span>
+                      <span className="ml-auto text-xs text-gray-400 dark:text-gray-500">{cmd.description}</span>
                     </button>
                   ))}
                 </div>
@@ -323,30 +346,27 @@ export const InputBox: React.FC<InputBoxProps> = ({
                 )}
               </button>
 
-              {/* Active command label with cancel button */}
+              {/* Active command label */}
               {isImageCommandActive && (
-                <div className="self-center flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-md">
-                  <span className="select-none">/image</span>
-                  <button
-                    type="button"
-                    onClick={handleCancelImageCommand}
-                    className="p-0.5 hover:bg-blue-100 dark:hover:bg-blue-800/40 rounded transition-colors"
-                    title="Cancel image command"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </div>
+                <span className="self-center text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-md select-none">
+                  /image
+                </span>
               )}
               
               {/* Text input */}
               <textarea
                 ref={textareaRef}
-                value={isImageCommandActive ? input.slice(7) : input} // Show only the prompt part after /image
+                value={isImageCommandActive ? input.slice(7) : input}
                 onChange={(e) => {
                   if (isImageCommandActive) {
-                    setInput('/image ' + e.target.value);
+                    const nextValue = '/image ' + e.target.value;
+                    setInput(nextValue);
+                    previousInputRef.current = nextValue;
                   } else {
-                    setInput(e.target.value);
+                    const nextValue = e.target.value;
+                    maybeOpenCommandMenu(e.target, nextValue);
+                    setInput(nextValue);
+                    previousInputRef.current = nextValue;
                   }
                 }}
                 onKeyDown={handleKeyDown}
