@@ -32,7 +32,7 @@ export const InputBox: React.FC<InputBoxProps> = ({
   const [showCommandMenu, setShowCommandMenu] = useState(false);
   const [commandIndex, setCommandIndex] = useState(0);
   const commands = [
-    { key: 'image', label: 'image', insertText: '/image ', description: 'Generate an image (Press Esc to cancel)' }
+    { key: 'image', label: 'image', insertText: '/image ', description: 'Generate Art' }
   ];
 
   const isImageCommandActive = input.trimStart().startsWith('/image');
@@ -423,3 +423,4 @@ const formatFileSize = (bytes: number): string => {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 };
+
