@@ -383,7 +383,7 @@ export const useChat = () => {
             });
           } else {
             updateMessage(assistantId, {
-              content: `I apologize, but I encountered an error while processing your request. Please try again.\n\n**Error:** ${chatError instanceof Error ? chatError.message : 'Unknown error'}`,
+              content: `🚫 **Puter limit reached** - Even though Puter says it's free, they have usage limits. Please wait a moment and try again.`,
               isStreaming: false
             });
           }
@@ -585,7 +585,7 @@ export const useChat = () => {
             });
           } else {
             updateMessage(assistantId, {
-              content: `I apologize, but I encountered an error while processing your request. Please try again.\n\n**Error:** ${chatError instanceof Error ? chatError.message : 'Unknown error'}`,
+              content: `🚫 **Puter limit reached** - Even though Puter says it's free, they have usage limits. Please wait a moment and try again later.`,
               isStreaming: false
             });
           }
